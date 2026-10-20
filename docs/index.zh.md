@@ -117,7 +117,7 @@ JavaScript 版本移植而来，在公开样本和专门构造的边界归档上
 ```python
 run(StrategyClass, data,              # data：load_sample("polymarket" | "predict") 或一个归档目录
     assets=["BTC"],                   # 默认 BTC、ETH、SOL、XRP
-    days=["2026-09-08"],              # 默认归档里的所有日期
+    days=["2026-10-18"],              # 默认归档里的所有日期
     intervals=["5m", "15m"],          # 默认 ["5m"]
     datasets=["settlement", "book", "trades", "bbo"],
     mode="market",                    # 或 "session"：整个区间一个实例、一条时间线

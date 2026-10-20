@@ -141,7 +141,7 @@ details.
 ```python
 run(StrategyClass, data,              # data: load_sample("polymarket" | "predict") or an archive directory
     assets=["BTC"],                   # default BTC, ETH, SOL, XRP
-    days=["2026-09-08"],              # default: every day in the archive
+    days=["2026-10-18"],              # default: every day in the archive
     intervals=["5m", "15m"],          # default ["5m"]
     datasets=["settlement", "book", "trades", "bbo"],
     mode="market",                    # or "session": one instance across markets, one clock

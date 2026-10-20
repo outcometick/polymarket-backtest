@@ -92,8 +92,10 @@ claude mcp add outcometick -- npx -y -p outcometick ot mcp
 ```
 
 Tools: `coverage`, `plans`, `meta`, `list_files`, `download_file` (sha256-verified), `backtest_capacity`,
-`backtest_quote`, `check_strategy` (the hosted queue's validator, run locally), `backtest_runs`, `backtest_status`.
-Public tools need no key; `OT_KEY` (data) and `OT_BACKTEST_KEY` (hosted backtests) unlock the rest. It never submits
+`backtest_quote`, `check_strategy` (the hosted queue's validator, run locally), `backtest_runs`, `backtest_status`,
+`smart_plans`, `smart_coverage`, `smart_days`, `smart_download`.
+Public tools need no key; `OT_KEY` (data), `OT_SMART_KEY` (smart-money lists) and `OT_BACKTEST_KEY` (hosted backtests)
+unlock the rest. It never submits
 a backtest — that spends credits, so a person runs `ot submit`. Other clients:
 [outcometick.com/docs](https://outcometick.com/docs).
 
