@@ -217,7 +217,7 @@ result = run(MyStrategy, Dataset.from_pmdata(l2, trades, market=gamma_market))
 
 - 数据归档：[Polymarket 与 Predict.fun 加密涨跌市场的逐笔归档](https://outcometick.com/zh)：盘口快照与增量、成交、
   最优买卖价、市场元数据，以及市场结算所用的 Chainlink 价格流，按天发布。下载某一天后把目录传给 `run()`，
-  或者用 pandas、Polars、DuckDB 直接读。免费样本在 [GitHub](https://github.com/outcometick/polymarket-tick-data-samples)、
+  或者用 pandas、Polars、DuckDB 直接读。免费样本在 [GitHub](https://github.com/outcometick/polymarket-data-samples)、
   Kaggle 和 Hugging Face 上也有。
 - 托管回测：[outcometick.com/zh/backtest](https://outcometick.com/zh/backtest) 在我们的机器上用最近几周的数据跑同一个策略类，
   无需下载数据；按扫描的市场日计费，没有产出报告的运行不收费。

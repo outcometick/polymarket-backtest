@@ -264,7 +264,7 @@ result = run(MyStrategy, Dataset.from_pmdata(l2, trades, market=gamma_market))
 - **The data behind it.** A [tick-level archive of Polymarket and Predict.fun](https://outcometick.com) crypto
   Up/Down markets: order-book snapshots and deltas, trades, best bid/ask, market metadata, and the Chainlink
   streams the markets settle on, published daily. Download a day and point `run()` at it, or read the files with
-  pandas, Polars or DuckDB. The free sample is also on [GitHub](https://github.com/outcometick/polymarket-tick-data-samples),
+  pandas, Polars or DuckDB. The free sample is also on [GitHub](https://github.com/outcometick/polymarket-data-samples),
   Kaggle and Hugging Face.
 - **The hosted backtester.** [outcometick.com/backtest](https://outcometick.com/backtest) runs the same strategy
   class over recent weeks on our machines, with nothing to download — paid per market-day scanned, and a run that
