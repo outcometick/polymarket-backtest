@@ -11,6 +11,7 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/pr
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { buildPolymarketFixture, buildPredictFixture } from './fixture-archive.mjs';
@@ -225,7 +226,9 @@ export class S extends Strategy {
 }
 `,
   },
+  // on_trade is refused on Predict archives until replay reads Predict.fun trades.
   book_trade_hold: {
+    venues: ['polymarket'],
     manifest: { hooks: ['on_market_open', 'on_book', 'on_trade'], datasets: ['settlement', 'book', 'trades', 'bbo'], intervals: ['5m'], latency: 250 },
     py: `from outcometick import Strategy, Order
 
@@ -454,6 +457,14 @@ async function archives() {
     { name: 'polymarket fixture', root: await buildPolymarketFixture(path.join(work, 'pm')), assets: ['BTC', 'ETH', 'SOL', 'XRP'] },
     { name: 'predict fixture', root: await buildPredictFixture(path.join(work, 'pf')), assets: ['BTC', 'ETH', 'SOL', 'XRP'] },
   ];
+  // Kalshi files sit beside the replayable ones in a real download (an all key, or two
+  // keys into one directory). Neither decoder replays them: they must add no day and
+  // not change the venue — on a day of their own, so a decoder that took them would diverge.
+  for (const a of list) {
+    const rel = 'data/kalshi/index/BRTI/BRTI-kalshi-index-2031-01-01.jsonl.gz';
+    await mkdir(path.dirname(path.join(a.root, rel)), { recursive: true });
+    await writeFile(path.join(a.root, rel), gzipSync('{"index_id":"BRTI","value":"1"}\n'));
+  }
   const samples = process.env.OT_SAMPLE_DIR;
   if (samples) {
     for (const [tarball, dirName, label] of [

@@ -261,18 +261,19 @@ result = run(MyStrategy, Dataset.from_pmdata(l2, trades, market=gamma_market))
 
 ## On outcometick.com
 
-- **The data behind it.** A [tick-level archive of Polymarket and Predict.fun](https://outcometick.com) crypto
-  Up/Down markets: order-book snapshots and deltas, trades, best bid/ask, market metadata, and the Chainlink
-  streams the markets settle on, published daily. Download a day and point `run()` at it, or read the files with
+- **The data behind it.** The archive covers crypto Up/Down markets on both venues, published daily.
+  [Polymarket historical data](https://outcometick.com/polymarket-historical-data) includes order-book snapshots
+  and deltas, trades and best bid/ask; [Predict.fun historical data](https://outcometick.com/predict-fun-data)
+  includes order-book snapshots. Both include market metadata and the price streams the markets settle on. Download a day and point `run()` at it, or read the files with
   pandas, Polars or DuckDB. The free sample is also on [GitHub](https://github.com/outcometick/polymarket-data-samples),
   Kaggle and Hugging Face.
 - **The hosted backtester.** [outcometick.com/backtest](https://outcometick.com/backtest) runs the same strategy
   class over recent weeks on our machines, with nothing to download — paid per market-day scanned, and a run that
   produces no report costs nothing.
-- **Settlement audit.** [Market by market](https://outcometick.com/polymarket-settlement-audit), the outcome
-  recomputed from the archived Chainlink stream and compared with the venue's.
+- **Settlement audit.** The [Polymarket settlement audit](https://outcometick.com/polymarket-settlement-audit)
+  compares outcomes recomputed from archived Chainlink prices with the venue's published results.
 - **From an AI coding tool.** The npm package `outcometick` includes an MCP server (`ot mcp`) so Claude Code or
-  Cursor can search the archive and check a strategy locally — see [the docs](https://outcometick.com/docs).
+  Cursor can search the archive and check a strategy locally — see the [data API and MCP docs](https://outcometick.com/docs).
 - 中文站：[outcometick.com/zh](https://outcometick.com/zh)
 
 ## Community

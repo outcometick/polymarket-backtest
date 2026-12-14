@@ -97,7 +97,7 @@ Tools: `coverage`, `plans`, `meta`, `list_files`, `download_file` (sha256-verifi
 Public tools need no key; `OT_KEY` (data), `OT_SMART_KEY` (smart-money lists) and `OT_BACKTEST_KEY` (hosted backtests)
 unlock the rest. It never submits
 a backtest — that spends credits, so a person runs `ot submit`. Other clients:
-[outcometick.com/docs](https://outcometick.com/docs).
+see the [data API and MCP docs](https://outcometick.com/docs).
 
 ## Where things are
 
